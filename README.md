@@ -1,18 +1,63 @@
 # FunRealm
-Aplicativo de gamificação com foco em feedbacks direcionado a cada tipo de jogador baseado no modelo 2Keys4Fun.
 
-O FunRealm Quiz App é um aplicativo de perguntas e respostas (quiz) desenvolvido com o framework Kivy. Ele permite que os usuários testem seus conhecimentos com diversas perguntas de múltipla escolha, abordando tópicos variados, enquanto recebem feedbacks personalizados baseados em ciclos emocionais.
+**Gamified learning · Python · Kivy · AI-assisted feedback**
 
-O aplicativo possui funcionalidades como um quiz de múltipla escolha, que apresenta perguntas com quatro opções, onde apenas uma é a resposta correta, uma interface amigável organizada com layouts e widgets do Kivy, e um sistema de feedback gamificado. O sistema de feedback segue ciclos emocionais específicos para cada tipo de jogador, com base em categorias previamente definidas. Os ciclos emocionais são: Hard Fun (Frustração > Fiero > Alívio); Easy Fun (Curiosidade > Surpresa > Maravilhamento > Reverência); Serious Fun (Relaxamento > Foco Zen > Empolgação); People Fun (Admiração > Amiero > Diversão > Amici). Esses ciclos garantem que cada feedback seja apresentado em sequência, respeitando as emoções específicas de cada tipo de jogador.
+FunRealm is an academic quiz prototype focused on adapting feedback to player profiles and emotional cycles inspired by the **2Keys4Fun** gamification model. The purpose is to explore how interactive quizzes and personalized feedback can support learning.
 
-Para executar o aplicativo, é necessário ter
+> **Project status:** academic prototype. The original implementation is preserved for study and is not presented as a production-ready application. Compatibility with current SDK versions has not been revalidated.
 
-Python 3.x;
-Kivy e a biblioteca openai instalados.
-Antes de rodar o aplicativo, é imprescindível configurar a chave da API da OpenAI no campo openai.api_key (linha 12) do código. Para maior segurança, recomenda-se armazenar a chave da API em uma variável de ambiente. Com as dependências instaladas, o aplicativo pode ser executado com o comando python FunRealm.py.
+## Features
 
-O arquivo FunRealm.py também permite a adição de novas perguntas ao quiz. Para isso, basta localizar a seção # Perguntas do quiz no código e adicionar novas perguntas no formato padrão, com a estrutura: {"question": "Sua pergunta aqui", "options": ["Opção 1", "Opção 2", "Opção 3", "Opção 4"], "correct": "Resposta Correta"}`.
+- Multiple-choice quizzes with four options and one correct answer.
+- Desktop-oriented graphical interface using Kivy layouts and widgets.
+- Player-oriented feedback organized into emotional cycles.
+- A configurable question bank in the Python source.
+- OpenAI API integration for feedback generation, subject to configuration and service availability.
 
-O FunRealm Quiz App utiliza os ciclos emocionais para oferecer feedbacks detalhados e personalizados. Cada tipo de jogador segue um ciclo específico: o ciclo Hard Fun é composto por Frustração, Fiero e Alívio; o ciclo Easy Fun inclui Curiosidade, Surpresa, Maravilhamento e Reverência; o ciclo Serious Fun apresenta Relaxamento, Foco Zen e Empolgação; O ciclo People Fun abrange Admiração, Amiero, Diversão e Amici. Esses ciclos garantem uma experiência gamificada e educativa, mantendo a continuidade e o engajamento dos usuários durante o quiz.
+## Feedback model
 
-O FunRealm Quiz App é fácil de configurar, permite personalizações e oferece uma experiência única ao unir aprendizado e gamificação em uma interface intuitiva e moderna.
+| Profile | Emotional sequence |
+| :--- | :--- |
+| Hard Fun | Frustration → Fiero → Relief |
+| Easy Fun | Curiosity → Surprise → Wonder → Awe |
+| Serious Fun | Relaxation → Zen focus → Excitement |
+| People Fun | Admiration → Amiero → Fun → Amici |
+
+## Repository structure
+
+| File | Purpose |
+| :--- | :--- |
+| [FunRealm.py](FunRealm.py) | Quiz application, interface, question bank and feedback logic. |
+| README.md | Overview, setup notes and learning objectives. |
+
+## Local setup notes
+
+The original prototype was developed with Python 3, Kivy and the OpenAI Python library. Review the source and select compatible dependency versions before installing or running it in a virtual environment. An active API account may incur charges; an API key is not required just to study the documentation.
+
+**Security:** never place API credentials in source files or commit them to Git. Before running the legacy prototype, adapt its API configuration to read your own credentials from the environment (for example, `OPENAI_API_KEY`), and ensure any previously exposed key has been revoked. Do not reuse credentials from repository history.
+
+After reviewing the source, configuring dependencies and securing the credential, the historical entry point is:
+
+```bash
+python FunRealm.py
+```
+
+### Adding questions
+
+The question bank uses entries containing a question, four possible answers, and the correct answer. For example:
+
+```python
+{
+    "question": "Qual linguagem é usada neste projeto?",
+    "options": ["Python", "Java", "Ruby", "C"],
+    "correct": "Python"
+}
+```
+
+## Resumo em português
+
+O FunRealm é um protótipo acadêmico de quiz em Python e Kivy que explora a gamificação e a personalização de feedback para diferentes perfis de jogadores. O projeto combina perguntas de múltipla escolha, interface gráfica e ciclos emocionais inspirados no modelo 2Keys4Fun. Seu propósito é apoiar a investigação de abordagens educacionais interativas.
+
+## Author
+
+[Matheus Nascimento](https://github.com/matheusnlg) · Science & Technology, UFERSA.
